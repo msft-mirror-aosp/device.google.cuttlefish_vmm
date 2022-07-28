@@ -150,12 +150,6 @@ function gen_android_bp4seccomp() {
 function gen_main_android_bp() {
   gen_license 2019
 
-  gen_module "cc_prebuilt_binary" '  ' \
-    --name="\"common_crosvm\"" \
-    --stem="\"crosvm"\" \
-    --srcs="[\"scripts/crosvm\"]" \
-    --defaults="[\"cuttlefish_host_only\"]"
-
   cat <<EOF
 // NOTE: Using cc_prebuilt_binary because cc_prebuilt_library can't handle stem on pie
 
@@ -178,7 +172,7 @@ for i in */bin/*; do
     --srcs="[\"$i\"]" \
     --stem="\"$stem"\" \
     --relative_install_path="\"${path}\"" \
-    --defaults="[\"cuttlefish_host_only\"]"
+    --defaults="[\"cuttlefish_host\"]"
   fi
 done
 }
