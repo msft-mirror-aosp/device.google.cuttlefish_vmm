@@ -82,6 +82,7 @@ function build_with_docker() {
         docker buildx inspect --bootstrap
         for _target in ${_docker_target[@]}; do
           docker buildx build \
+            --progress plain \
             --platform ${map_uname_to_docker_builder_arch[${_arch}]} \
             --target ${_target} \
             -f ${_dockerfile} \
@@ -109,6 +110,7 @@ function build_with_docker() {
         docker rm -f ${_container_name}
       fi
       docker run -d \
+        --platform ${map_uname_to_docker_builder_arch[${_arch}]} \
         --privileged \
         --name ${_container_name} \
         -h ${_container_name} \
