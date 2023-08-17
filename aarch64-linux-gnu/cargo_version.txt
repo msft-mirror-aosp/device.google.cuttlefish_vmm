@@ -1,4 +1,8 @@
-cargo 1.47.0 (f3c7e066a 2020-08-28)
-release: 1.47.0
-commit-hash: f3c7e066ad66e05439cf8eab165a2de580b41aaf
-commit-date: 2020-08-28
+cargo 1.68.2 (6feb7c9cf 2023-03-26)
+release: 1.68.2
+commit-hash: 6feb7c9cfc0c5604732dba75e4c3b2dbea38e8d8
+commit-date: 2023-03-26
+host: aarch64-unknown-linux-gnu
+libgit2: 1.5.0 (sys:0.16.0 vendored)
+libcurl: 7.86.0-DEV (sys:0.4.59+curl-7.86.0 vendored ssl:OpenSSL/1.1.1q)
+os: Linux [64-bit]
