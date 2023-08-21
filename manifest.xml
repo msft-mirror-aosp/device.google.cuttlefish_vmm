@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest>
+  <remote fetch=".." name="aosp" review="https://android-review.googlesource.com/"/>
+  <default remote="aosp" revision="main" sync-j="4"/>
+  <manifest-server url="http://android-smartsync.corp.google.com/android.googlesource.com/manifestserver"/>
+
+  <!-- Crosvm Dependencies -->
+  <project groups="crosvm" name="platform/external/minijail" path="external/minijail" revision="916b5cd78488cf9deb09f58cea6ed3557134c1ea"/>
+  <project groups="crosvm" name="platform/external/crosvm" path="external/crosvm" revision="95521fbedbae9beddf80e6fe76d212c30990c753"/>
+
+  <!-- Gfxstream Dependencies -->
+  <project groups="gfxstream" name="platform/external/angle" path="external/angle" revision="2662abb218d15807856f25b93e100bdb10e0db45"/>
+  <project groups="gfxstream" name="platform/external/flatbuffers" path="external/flatbuffers" revision="ecd19dd48a97b9e89fc9f387de5dce7e679e8077"/>
+  <project groups="gfxstream" name="platform/external/libdrm" path="external/libdrm" revision="061d95fa324fb69af15c28d39464cd1297f2f1ba"/>
+  <project groups="gfxstream" name="platform/external/lz4" path="external/lz4" revision="99b28c87054679e66517c9c3c89fe99654e15cfc"/>
+  <project groups="gfxstream" name="platform/hardware/google/aemu" path="hardware/google/aemu" revision="3822509d683a5232a73b7a3a7a4beef21f58a16b"/>
+  <project groups="gfxstream" name="platform/hardware/google/gfxstream" path="hardware/google/gfxstream" revision="a37b61ee1927facbcce59bfbacff8c06de15fccd"/>
+
+</manifest>
