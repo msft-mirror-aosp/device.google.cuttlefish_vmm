@@ -110,7 +110,7 @@ function gen_module() {
     # a long opt like --srcs="some" is actually:
     # - + - + "srcs=some"
     # that's a short option '-' just like h, and
-    # the OPTARGS of the option '-' is srcs=some 
+    # the OPTARGS of the option '-' is srcs=some
     if [[ "$op" != "-" ]]; then
       >&2 echo "gen_module does take long options with = only"
       exit 8
@@ -156,8 +156,8 @@ function gen_main_android_bp() {
 
 EOF
 
-for i in */bin/*; do
-  if [[ ! -L "$i" ]]; then
+for arch_dir in $(get_arch_dir aarch64) $(get_arch_dir x86_64); do
+  for i in $(echo $arch_dir/bin/{crosvm,lib{minijail.so,gfxstream_backend.so,*.so{.0,.1,.2,.7}}} | xargs -n1 | sort); do
     name="${i//\//_}"
     name="${name//-/_}"
     name="${name/_bin_/_}"
@@ -169,12 +169,13 @@ for i in */bin/*; do
     fi
 
     gen_module "cc_prebuilt_binary" '  ' \
-    --name="\"${name}\"" \
-    --srcs="[\"$i\"]" \
-    --stem="\"$stem"\" \
-    --relative_install_path="\"${path}\"" \
-    --defaults="[\"cuttlefish_host\"]"
-  fi
+      --name="\"${name}\"" \
+      --srcs="[\"$i\"]" \
+      --stem="\"$stem"\" \
+      --relative_install_path="\"${path}\"" \
+      --defaults="[\"cuttlefish_host\"]" \
+      --check_elf_files="false"
+  done
 done
 }
 

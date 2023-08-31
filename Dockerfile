@@ -36,10 +36,9 @@ WORKDIR $HOME
 
 COPY --chown=$USER manifest.xml /static/manifest.xml
 COPY --chown=$USER custom.xml /static/custom.xml
-COPY --chown=$USER policy-inliner.sh /static/policy-inliner.sh
 COPY --chown=$USER rebuild-internal.sh /static/rebuild-internal.sh
 
-RUN TOOLS_DIR=/static/tools /static/rebuild-internal.sh install_custom_scripts install_packages
+RUN TOOLS_DIR=/static/tools /static/rebuild-internal.sh install_packages
 
 VOLUME /source
 VOLUME /working
@@ -55,36 +54,4 @@ SHELL [ "/bin/bash", "-c" ]
 
 USER root
 
-# Containers built from this image are meant to persist, once started.  A user
-# account is created on them where the work of building crosvm is carried out,
-# persistently.
-
-RUN apt-get update \
-    && apt-get install -y systemd \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
-    && rm -f /var/run/nologin
-
-RUN rm -f /lib/systemd/system/multi-user.target.wants/* \
-    /etc/systemd/system/*.wants/* \
-    /lib/systemd/system/local-fs.target.wants/* \
-    /lib/systemd/system/sockets.target.wants/*udev* \
-    /lib/systemd/system/sockets.target.wants/*initctl* \
-    /lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup* \
-    /lib/systemd/system/systemd-update-utmp*
-
-VOLUME [ "/sys/fs/cgroup" ]
-
-CMD ["/lib/systemd/systemd"]
-
-RUN apt update \
-    && apt install -y apt-utils sudo dpkg-dev coreutils \
-       openssh-server openssh-client psmisc iptables iproute2 dnsmasq \
-       net-tools rsyslog equivs
-
-RUN apt install -y dialog
-
-RUN sed -i -r -e 's/^#{0,1}\s*PasswordAuthentication\s+(yes|no)/PasswordAuthentication yes/g' /etc/ssh/sshd_config \
-    && sed -i -r -e 's/^#{0,1}\s*PermitEmptyPasswords\s+(yes|no)/PermitEmptyPasswords yes/g' /etc/ssh/sshd_config \
-    && sed -i -r -e 's/^#{0,1}\s*ChallengeResponseAuthentication\s+(yes|no)/ChallengeResponseAuthentication no/g' /etc/ssh/sshd_config \
-    && sed -i -r -e 's/^#{0,1}\s*UsePAM\s+(yes|no)/UsePAM no/g' /etc/ssh/sshd_config
+CMD ["sleep", "1d"]
