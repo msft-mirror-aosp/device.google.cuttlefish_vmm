@@ -109,15 +109,14 @@ function build_with_docker() {
       if [[ -n "$(container_exists ${_container_name})" ]]; then
         docker rm -f ${_container_name}
       fi
-      docker run -d \
+      docker run \
+        -d \
         --platform ${map_uname_to_docker_builder_arch[${_arch}]} \
-        --privileged \
         --name ${_container_name} \
         -h ${_container_name} \
         ${_docker_source} \
         ${_docker_working} \
         ${_docker_output} \
-        -v /sys/fs/cgroup:/sys/fs/cgroup:ro \
         ${_docker_image}:latest
     fi
 #  else
@@ -137,7 +136,7 @@ function build_with_docker() {
       /static/rebuild-internal.sh ${_prepare_source[@]} ${_build_or_retry}
     docker pause ${_container_name}
   else
-    docker run -it --rm \
+    $docker_run -it --rm \
       --user ${_user} \
       ${_docker_flags[@]} \
       ${_docker_source} \
