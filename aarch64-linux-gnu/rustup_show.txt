@@ -4,12 +4,12 @@ rustup home:  /home/natsu/.rustup
 installed toolchains
 --------------------
 
-stable-aarch64-unknown-linux-gnu (default)
+1.65.0-aarch64-unknown-linux-gnu (default)
 1.68.2-aarch64-unknown-linux-gnu
 
 active toolchain
 ----------------
 
-1.68.2-aarch64-unknown-linux-gnu (overridden by '/source/external/crosvm/rust-toolchain')
+1.68.2-aarch64-unknown-linux-gnu (overridden by '/source/platform/crosvm/rust-toolchain')
 rustc 1.68.2 (9eb3afe9e 2023-03-27)
 
