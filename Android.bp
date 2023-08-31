@@ -23,6 +23,7 @@ cc_prebuilt_binary {
   stem: "crosvm",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libdrm.so.2_for_crosvm",
@@ -30,6 +31,7 @@ cc_prebuilt_binary {
   stem: "libdrm.so.2",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libepoxy.so.0_for_crosvm",
@@ -37,6 +39,15 @@ cc_prebuilt_binary {
   stem: "libepoxy.so.0",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "aarch64_linux_gnu_libffi.so.7_for_crosvm",
+  srcs: ["aarch64-linux-gnu/bin/libffi.so.7"],
+  stem: "libffi.so.7",
+  relative_install_path: "aarch64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libgbm.so.1_for_crosvm",
@@ -44,6 +55,15 @@ cc_prebuilt_binary {
   stem: "libgbm.so.1",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "aarch64_linux_gnu_libgfxstream_backend.so_for_crosvm",
+  srcs: ["aarch64-linux-gnu/bin/libgfxstream_backend.so"],
+  stem: "libgfxstream_backend.so",
+  relative_install_path: "aarch64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libminijail.so_for_crosvm",
@@ -51,6 +71,7 @@ cc_prebuilt_binary {
   stem: "libminijail.so",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libvirglrenderer.so.0_for_crosvm",
@@ -58,6 +79,7 @@ cc_prebuilt_binary {
   stem: "libvirglrenderer.so.0",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libvirglrenderer.so.1_for_crosvm",
@@ -65,13 +87,27 @@ cc_prebuilt_binary {
   stem: "libvirglrenderer.so.1",
   relative_install_path: "aarch64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
+cc_prebuilt_binary {
+  name: "aarch64_linux_gnu_libwayland_client.so.0_for_crosvm",
+  srcs: ["aarch64-linux-gnu/bin/libwayland-client.so.0"],
+  stem: "libwayland-client.so.0",
+  relative_install_path: "aarch64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+// Note: This is commented out to avoid a conflict with the binary built
+// from external/crosvm. This should be uncommented out when backporting to
+// older branches with just use the prebuilt and which do not build from
+// source.
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_crosvm",
   srcs: ["x86_64-linux-gnu/bin/crosvm"],
   stem: "crosvm",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libdrm.so.2_for_crosvm",
@@ -79,6 +115,7 @@ cc_prebuilt_binary {
   stem: "libdrm.so.2",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libepoxy.so.0_for_crosvm",
@@ -86,6 +123,15 @@ cc_prebuilt_binary {
   stem: "libepoxy.so.0",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_libffi.so.7_for_crosvm",
+  srcs: ["x86_64-linux-gnu/bin/libffi.so.7"],
+  stem: "libffi.so.7",
+  relative_install_path: "x86_64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libgbm.so.1_for_crosvm",
@@ -93,6 +139,7 @@ cc_prebuilt_binary {
   stem: "libgbm.so.1",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libgfxstream_backend.so_for_crosvm",
@@ -100,6 +147,7 @@ cc_prebuilt_binary {
   stem: "libgfxstream_backend.so",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libminijail.so_for_crosvm",
@@ -107,6 +155,7 @@ cc_prebuilt_binary {
   stem: "libminijail.so",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libvirglrenderer.so.1_for_crosvm",
@@ -114,4 +163,13 @@ cc_prebuilt_binary {
   stem: "libvirglrenderer.so.1",
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_libwayland_client.so.0_for_crosvm",
+  srcs: ["x86_64-linux-gnu/bin/libwayland-client.so.0"],
+  stem: "libwayland-client.so.0",
+  relative_install_path: "x86_64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
 }

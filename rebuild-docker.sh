@@ -64,9 +64,6 @@ function build_with_docker() {
 
   local _build_or_retry=${_arch}_retry
 
-  # problem and solution suggested by https://serverfault.com/questions/1053187/systemd-fails-to-run-in-a-docker-container-when-using-cgroupv2-cgroupns-priva
-  # FIXME: Look into using systemd slices instead
-  docker_run="docker run --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw --cgroupns=host"
   if [[ ${_reuse} -ne 1 ]]; then
     _build_or_retry=${_arch}_build
     if [[ ${_persistent} -eq 1 ]]; then
@@ -77,7 +74,7 @@ function build_with_docker() {
         export DOCKER_CLI_EXPERIMENTAL=enabled
         # from
         # https://community.arm.com/developer/tools-software/tools/b/tools-software-ides-blog/posts/getting-started-with-docker-for-arm-on-linux
-        $docker_run --privileged --rm docker/binfmt:820fdd95a9972a5308930a2bdfb8573dd4447ad3
+        docker run --rm --privileged docker/binfmt:820fdd95a9972a5308930a2bdfb8573dd4447ad3
         docker buildx create \
           --name docker_vmm_${_arch}_builder \
           --platform ${map_uname_to_docker_builder_arch[${_arch}]} \
@@ -85,6 +82,7 @@ function build_with_docker() {
         docker buildx inspect --bootstrap
         for _target in ${_docker_target[@]}; do
           docker buildx build \
+            --progress plain \
             --platform ${map_uname_to_docker_builder_arch[${_arch}]} \
             --target ${_target} \
             -f ${_dockerfile} \
@@ -111,7 +109,9 @@ function build_with_docker() {
       if [[ -n "$(container_exists ${_container_name})" ]]; then
         docker rm -f ${_container_name}
       fi
-      $docker_run -d \
+      docker run \
+        -d \
+        --platform ${map_uname_to_docker_builder_arch[${_arch}]} \
         --name ${_container_name} \
         -h ${_container_name} \
         ${_docker_source} \
