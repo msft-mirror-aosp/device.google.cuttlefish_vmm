@@ -1,7 +1,5 @@
 #!/bin/bash
 
-set -e
-
 # Common code to build a host image on GCE
 
 # INTERNAL_extra_source may be set to a directory containing the source for
@@ -36,11 +34,11 @@ DEFINE_string docker_uid "${UID}" "Docker-container user ID"
 # GCE options
 
 DEFINE_boolean gce false "Build on a GCE instance"
+DEFINE_string gce_arch "$(uname -m)" "Target architecture"
 DEFINE_string gce_project "$(gcloud config get-value project)" "Project to use" "p"
-DEFINE_string gce_source_image_family debian-10 "Image familty to use as the base" "s"
-DEFINE_string gce_source_image_project debian-cloud "Project holding the base image" "m"
 DEFINE_string gce_instance "${USER}-build" "Instance name to create for the build" "i"
 DEFINE_string gce_user cuttlefish_crosvm_builder "User name to use on GCE when doing the build"
+DEFINE_integer gce_vcpus 4 "Instance size (vcpus) to create"
 DEFINE_string gce_zone "$(gcloud config get-value compute/zone)" "Zone to use" "z"
 
 # Common options
@@ -48,6 +46,8 @@ DEFINE_string gce_zone "$(gcloud config get-value compute/zone)" "Zone to use" "
 DEFINE_string manifest "" "Path to custom manifest to use for the build"
 DEFINE_boolean reuse false "Set to true to reuse a previously-set-up instance."
 DEFINE_boolean reuse_resync false "Reuse a previously-set-up instance, but clean and re-sync the sources. Overrides --reuse if both are specified."
+
+set -e
 
 SSH_FLAGS=(${INTERNAL_IP})
 
@@ -159,6 +159,25 @@ build_locally_using_docker() {
 
 function build_on_gce() {
   check_common_docker_options
+  if [[ "${FLAGS_gce_arch}" != "${FLAGS_docker_arch}" ]]; then
+    echo Docker arch must match gce arch 1>&2
+    fail=1
+  fi
+  local _image_family=""
+  local _machine_type=""
+  case "${FLAGS_gce_arch}" in
+    aarch64)
+      _image_family=debian-11-arm64
+      _machine_type=t2a-standard
+      ;;
+    x86_64)
+      _image_family=debian-11
+      _machine_type=n1-standard
+      ;;
+    *) echo Invalid value ${FLAGS_gce_arch} for --gce_arch 1>&2
+      fail=1
+      ;;
+  esac
   if [[ -z "${FLAGS_gce_instance}" ]]; then
     echo Must specify instance 1>&2
     fail=1
@@ -193,20 +212,19 @@ function build_on_gce() {
     gcloud compute disks create \
       "${delete_instances[@]/%/-disk}" \
       "${project_zone_flags[@]}" \
-      --image-project="${FLAGS_gce_source_image_project}" \
-      --image-family="${FLAGS_gce_source_image_family}"
+      --image-project="debian-cloud" \
+      --image-family="${_image_family}"
     gcloud compute images create \
       "${delete_instances[@]/%/-image}" \
       --source-disk "${delete_instances[@]/%/-disk}" \
-      --project "${FLAGS_gce_project}" --source-disk-zone "${FLAGS_gce_zone}" \
-      --licenses "https://www.googleapis.com/compute/v1/projects/vm-options/global/licenses/enable-vmx"
+      --project "${FLAGS_gce_project}" --source-disk-zone "${FLAGS_gce_zone}"
     gcloud compute instances create \
       "${delete_instances[@]}" \
       "${project_zone_flags[@]}" \
       --image "${delete_instances[@]/%/-image}" \
       --boot-disk-size=200GB \
-      --machine-type=n1-standard-8 \
-      --min-cpu-platform "Intel Skylake"
+      --machine-type="${_machine_type}-${FLAGS_gce_vcpus}" \
+      --network-interface=nic-type=GVNIC
 
     wait_for_instance "${FLAGS_gce_instance}" "${project_zone_flags[@]}"
 
@@ -214,7 +232,7 @@ function build_on_gce() {
     gcloud beta compute ssh "${SSH_FLAGS[@]}" \
         "${project_zone_flags[@]}" \
         "${FLAGS_gce_user}@${FLAGS_gce_instance}" -- \
-        'curl -fsSL https://get.docker.com | /bin/bash'
+        'curl --retry 10 --retry-all-errors -fsSL https://get.docker.com | /bin/bash'
     gcloud beta compute ssh "${SSH_FLAGS[@]}" \
         "${project_zone_flags[@]}" \
         "${FLAGS_gce_user}@${FLAGS_gce_instance}" -- \
