@@ -1,3 +1,5 @@
+# NOTE: For now, don't be tempted to bump this to bullseye-slim, as Oxygen
+# still uses a glibc based on Debian 10, not Debian 11
 FROM debian:buster-slim AS docker_vmm
 
 ENV container docker
@@ -53,4 +55,3 @@ SHELL [ "/bin/bash", "-c" ]
 USER root
 
 CMD ["sleep", "1d"]
-
