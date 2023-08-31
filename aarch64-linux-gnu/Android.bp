@@ -129,6 +129,24 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
+  name: "snd_cras_device.policy_at_aarch64",
+  src: "etc/seccomp/snd_cras_device.policy",
+  filename: "snd_cras_device.policy",
+  sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
+  name: "snd_null_device.policy_at_aarch64",
+  src: "etc/seccomp/snd_null_device.policy",
+  filename: "snd_null_device.policy",
+  sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
+  name: "swap_monitor.policy_at_aarch64",
+  src: "etc/seccomp/swap_monitor.policy",
+  filename: "swap_monitor.policy",
+  sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
   name: "tpm_device.policy_at_aarch64",
   src: "etc/seccomp/tpm_device.policy",
   filename: "tpm_device.policy",
@@ -138,6 +156,12 @@ prebuilt_usr_share_host {
   name: "vhost_net_device.policy_at_aarch64",
   src: "etc/seccomp/vhost_net_device.policy",
   filename: "vhost_net_device.policy",
+  sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
+  name: "vhost_scmi_device.policy_at_aarch64",
+  src: "etc/seccomp/vhost_scmi_device.policy",
+  filename: "vhost_scmi_device.policy",
   sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
