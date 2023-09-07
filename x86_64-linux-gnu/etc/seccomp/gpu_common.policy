@@ -104,5 +104,3 @@ kcmp: 1
 access: 1
 getgid: 1
 getegid: 1
-clone3: 1
-rseq: 1

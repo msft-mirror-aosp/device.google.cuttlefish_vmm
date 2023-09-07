@@ -232,7 +232,7 @@ function build_on_gce() {
     gcloud beta compute ssh "${SSH_FLAGS[@]}" \
         "${project_zone_flags[@]}" \
         "${FLAGS_gce_user}@${FLAGS_gce_instance}" -- \
-        'curl --retry 10 --retry-all-errors -fsSL https://get.docker.com | /bin/bash'
+        'curl -fsSL https://get.docker.com | /bin/bash'
     gcloud beta compute ssh "${SSH_FLAGS[@]}" \
         "${project_zone_flags[@]}" \
         "${FLAGS_gce_user}@${FLAGS_gce_instance}" -- \
@@ -381,6 +381,7 @@ main() {
   relative_source_files=("rebuild-docker.sh"
      "rebuild-internal.sh"
      "Dockerfile"
+     "policy-inliner.sh"
      "manifest.xml"
      ".dockerignore")
   # These must match the definitions in the Dockerfile

@@ -39,18 +39,6 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
-  name: "block_device_vhost_user.policy_at_x86_64",
-  src: "etc/seccomp/block_device_vhost_user.policy",
-  filename: "block_device_vhost_user.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "block_device_vvu.policy_at_x86_64",
-  src: "etc/seccomp/block_device_vvu.policy",
-  filename: "block_device_vvu.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
   name: "coiommu_device.policy_at_x86_64",
   src: "etc/seccomp/coiommu_device.policy",
   filename: "coiommu_device.policy",
@@ -87,12 +75,6 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
-  name: "fw_cfg_device.policy_at_x86_64",
-  src: "etc/seccomp/fw_cfg_device.policy",
-  filename: "fw_cfg_device.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
   name: "gpu_common.policy_at_x86_64",
   src: "etc/seccomp/gpu_common.policy",
   filename: "gpu_common.policy",
@@ -123,21 +105,9 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
-  name: "jail_warden.policy_at_x86_64",
-  src: "etc/seccomp/jail_warden.policy",
-  filename: "jail_warden.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
   name: "net_device.policy_at_x86_64",
   src: "etc/seccomp/net_device.policy",
   filename: "net_device.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "net_device_vhost_user.policy_at_x86_64",
-  src: "etc/seccomp/net_device_vhost_user.policy",
-  filename: "net_device_vhost_user.policy",
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
@@ -165,39 +135,9 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
-  name: "serial_device_vhost_user.policy_at_x86_64",
-  src: "etc/seccomp/serial_device_vhost_user.policy",
-  filename: "serial_device_vhost_user.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "serial_device_vvu.policy_at_x86_64",
-  src: "etc/seccomp/serial_device_vvu.policy",
-  filename: "serial_device_vvu.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
   name: "serial.policy_at_x86_64",
   src: "etc/seccomp/serial.policy",
   filename: "serial.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "snd_cras_device.policy_at_x86_64",
-  src: "etc/seccomp/snd_cras_device.policy",
-  filename: "snd_cras_device.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "snd_null_device.policy_at_x86_64",
-  src: "etc/seccomp/snd_null_device.policy",
-  filename: "snd_null_device.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "swap_monitor.policy_at_x86_64",
-  src: "etc/seccomp/swap_monitor.policy",
-  filename: "swap_monitor.policy",
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
@@ -222,18 +162,6 @@ prebuilt_usr_share_host {
   name: "vhost_vsock_device.policy_at_x86_64",
   src: "etc/seccomp/vhost_vsock_device.policy",
   filename: "vhost_vsock_device.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "vhost_vsock_device_vhost_user.policy_at_x86_64",
-  src: "etc/seccomp/vhost_vsock_device_vhost_user.policy",
-  filename: "vhost_vsock_device_vhost_user.policy",
-  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
-}
-prebuilt_usr_share_host {
-  name: "vhost_vsock_device_vvu.policy_at_x86_64",
-  src: "etc/seccomp/vhost_vsock_device_vvu.policy",
-  filename: "vhost_vsock_device_vvu.policy",
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
