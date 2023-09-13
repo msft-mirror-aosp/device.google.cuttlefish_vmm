@@ -110,7 +110,7 @@ function gen_module() {
     # a long opt like --srcs="some" is actually:
     # - + - + "srcs=some"
     # that's a short option '-' just like h, and
-    # the OPTARGS of the option '-' is srcs=some 
+    # the OPTARGS of the option '-' is srcs=some
     if [[ "$op" != "-" ]]; then
       >&2 echo "gen_module does take long options with = only"
       exit 8
@@ -150,20 +150,14 @@ function gen_android_bp4seccomp() {
 function gen_main_android_bp() {
   gen_license 2019
 
-  gen_module "cc_prebuilt_binary" '  ' \
-    --name="\"common_crosvm\"" \
-    --stem="\"crosvm"\" \
-    --srcs="[\"scripts/crosvm\"]" \
-    --defaults="[\"cuttlefish_host_only\"]"
-
   cat <<EOF
 // NOTE: Using cc_prebuilt_binary because cc_prebuilt_library will add
 //       unwanted .so file extensions when installing shared libraries
 
 EOF
 
-for i in */bin/*; do
-  if [[ ! -L "$i" ]]; then
+for arch_dir in $(get_arch_dir aarch64) $(get_arch_dir x86_64); do
+  for i in $(echo $arch_dir/bin/{crosvm,lib{minijail.so,gfxstream_backend.so,*.so{.0,.1,.2,.7}}} | xargs -n1 | sort); do
     name="${i//\//_}"
     name="${name//-/_}"
     name="${name/_bin_/_}"
@@ -175,12 +169,13 @@ for i in */bin/*; do
     fi
 
     gen_module "cc_prebuilt_binary" '  ' \
-    --name="\"${name}\"" \
-    --srcs="[\"$i\"]" \
-    --stem="\"$stem"\" \
-    --relative_install_path="\"${path}\"" \
-    --defaults="[\"cuttlefish_host_only\"]"
-  fi
+      --name="\"${name}\"" \
+      --srcs="[\"$i\"]" \
+      --stem="\"$stem"\" \
+      --relative_install_path="\"${path}\"" \
+      --defaults="[\"cuttlefish_host\"]" \
+      --check_elf_files="false"
+  done
 done
 }
 
