@@ -126,7 +126,7 @@ version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote 1.0.33",
- "syn 2.0.29",
+ "syn 2.0.33",
 ]
 
 [[package]]
@@ -256,7 +256,7 @@ version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote 1.0.33",
- "syn 2.0.29",
+ "syn 2.0.33",
 ]
 
 [[package]]
@@ -291,7 +291,7 @@ version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote 1.0.33",
- "syn 2.0.29",
+ "syn 2.0.33",
 ]
 
 [[package]]
@@ -708,7 +708,6 @@ dependencies = [
  "tempfile",
  "thiserror",
  "tube_transporter",
- "uuid",
  "vhost",
  "vm_control",
  "vm_memory",
@@ -897,7 +896,6 @@ dependencies = [
  "tpm2",
  "tube_transporter",
  "usb_util",
- "uuid",
  "vfio_sys",
  "vhost",
  "virtio_sys",
@@ -2028,9 +2026,9 @@ dependencies = [
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.66"
+version = "1.0.67"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "18fb31db3f9bddb2ea821cde30a9f70117e3f119938b5ee630b7403aa6e2ead9"
+checksum = "3d433d9f1a3e8c1263d9456598b16fec66f4acc9a74dacffd35c7bb09b3a1328"
 dependencies = [
  "unicode-ident",
 ]
@@ -2437,7 +2435,7 @@ dependencies = [
  "argh",
  "proc-macro2",
  "quote 1.0.33",
- "syn 2.0.29",
+ "syn 2.0.33",
 ]
 
 [[package]]
@@ -2522,9 +2520,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "2.0.29"
+version = "2.0.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c324c494eba9d92503e6f1ef2e6df781e78f6a7705a0202d9801b198807d518a"
+checksum = "9caece70c63bfba29ec2fed841a09851b14a235c60010fa4de58089b6c025668"
 dependencies = [
  "proc-macro2",
  "quote 1.0.33",
@@ -2765,7 +2763,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1674845326ee10d37ca60470760d4288a6f80f304007d92e5c53bab78c9cfd79"
 dependencies = [
  "getrandom",
- "serde",
 ]
 
 [[package]]
@@ -2874,6 +2871,7 @@ dependencies = [
  "bitflags 2.3.2",
  "cfg-if",
  "data_model 0.1.1-alpha.1",
+ "enumn",
  "libc",
  "remain",
  "serde",
@@ -3123,7 +3121,7 @@ version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote 1.0.33",
- "syn 2.0.29",
+ "syn 2.0.33",
 ]
 
 [[package]]
