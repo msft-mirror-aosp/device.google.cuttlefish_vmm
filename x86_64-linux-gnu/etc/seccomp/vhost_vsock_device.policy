@@ -74,34 +74,16 @@ uname: 1
 # userfaultfd: 1
 # # 0xc018aa3f == UFFDIO_API, 0xaa00 == USERFAULTFD_IOC_NEW
 # ioctl: arg1 == 0xc018aa3f || arg1 == 0xaa00
-# Copyright 2023 The ChromiumOS Authors
+# Copyright 2022 The ChromiumOS Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-# Syscalls specific to the vhost_vsock device. This policy file is not meant to be used directly,
-# but rather to be included from another one.
+# Policy file for the vhost-user transport over a socket.
 
-# Allow vhost_vsock ioctls only.
-# arg1 == VHOST_GET_FEATURES ||
-# arg1 == VHOST_SET_FEATURES ||
-# arg1 == VHOST_SET_OWNER ||
-# arg1 == VHOST_RESET_OWNER ||
-# arg1 == VHOST_SET_MEM_TABLE ||
-# arg1 == VHOST_SET_LOG_BASE ||
-# arg1 == VHOST_SET_LOG_FD ||
-# arg1 == VHOST_SET_VRING_NUM ||
-# arg1 == VHOST_SET_VRING_ADDR ||
-# arg1 == VHOST_SET_VRING_BASE ||
-# arg1 == VHOST_GET_VRING_BASE ||
-# arg1 == VHOST_SET_VRING_KICK ||
-# arg1 == VHOST_SET_VRING_CALL ||
-# arg1 == VHOST_SET_VRING_ERR ||
-# arg1 == VHOST_VSOCK_SET_GUEST_CID ||
-# arg1 == VHOST_VSOCK_SET_RUNNING
-ioctl: arg1 == 0x8008af00 || arg1 == 0x4008af00 || arg1 == 0x0000af01 || arg1 == 0x0000af02 || arg1 == 0x4008af03 || arg1 == 0x4008af04 || arg1 == 0x4004af07 || arg1 == 0x4008af10 || arg1 == 0x4028af11 || arg1 == 0x4008af12 || arg1 == 0xc008af12 || arg1 == 0x4008af20 || arg1 == 0x4008af21 || arg1 == 0x4008af22 || arg1 == 0x4008af60 || arg1 == 0x4004af61
-connect: 1
-open: return ENOENT
-openat: return ENOENT
-# PDEATHSIG is necessary for jailing as a vhost-user device.
-prctl: arg0 == PR_SET_NAME || arg0 == PR_SET_PDEATHSIG
+# FIONBIO: for setting non-blocking mode over the socket.
+# TCGETS/TCSETS: used on FD 0, probably for serial.
+# b/239779171: try moving this to the serial device once we can extend ioctls across policy files.
+ioctl: arg1 == FIONBIO || arg1 == TCGETS || arg1 == TCSETS
+# For accepting a client connection over the socket.
+accept4: 1
 
