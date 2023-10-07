@@ -620,7 +620,6 @@ def build_task_for_glib(build: BuildConfig):
     build_task_for_pkg_config,
 ])
 def build_task_for_pixman(build: BuildConfig):
-
   src_dir = build.third_party_dir / "pixman"
   build_dir = build.make_subdir(Path("pixman"))
   cmd_args = [
@@ -860,6 +859,10 @@ def build_task_for_rutabaga(build: BuildConfig):
       out_dir / "release" / "librutabaga_gfx_ffi.so",
       build.install_dir / "usr" / "lib" / "librutabaga_gfx_ffi.so",
   )
+  build.run(
+      [ "ln", "-sf", "librutabaga_gfx_ffi.so", "librutabaga_gfx_ffi.so.0"],
+      build.install_dir / "usr" / "lib"
+  )
   build.copy_file(
       rutabaga_src_dir / "src" / "share" / "rutabaga_gfx_ffi.pc",
       build.install_dir / "usr" / "lib" / "pkgconfig" / "rutabaga_gfx_ffi.pc",
@@ -920,12 +923,14 @@ def build_task_for_qemu_portable(build: BuildConfig):
 
   files = [
       "dest-install/usr/lib/libz.so.1",
-      "dest-install/usr/lib/librutabaga_gfx_ffi.so",
+      "dest-install/usr/lib/librutabaga_gfx_ffi.so.0",
       "dest-install/usr/lib/libgfxstream_backend.so",
       "dest-install/usr/lib/libc++.so.1",
   ]
   build.run(["cp", "-t", bin_dir] + files)
-  build.run(["tar", "-czvf", "qemu-portable.tar.gz", package_dir])
+  build.run(
+      ["tar", "-czvf", "qemu-portable.tar.gz", "qemu-portable"], build.build_dir
+  )
 
 
 @project.task([
