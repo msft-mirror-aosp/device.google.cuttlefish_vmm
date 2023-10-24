@@ -156,12 +156,12 @@ class Project:
 
 def GetAllSubmodules(path):
   """Yields a Submodule for each module recursively found in the specified repo."""
-  origin = (
-      subprocess.check_output(["git", "remote", "get-url", "origin"])
-      .decode()
-      .strip()
+
+  yield Submodule(
+      ".",
+      "https://android.googlesource.com/device/google/cuttlefish_vmm",
+      "main",
   )
-  yield Submodule(".", origin, "main")
 
   output = subprocess.check_output([
       "git",
@@ -179,9 +179,6 @@ def MatchProject(url):
   prefix_to_remote = {
       "https://android.googlesource.com/": AOSP_HOST,
       "persistent-https://android.git.corp.google.com/": AOSP_HOST,
-      "sso://experimental-qemu-build-internal/": (
-          "experimental-qemu-build-internal"
-      ),
   }
   for prefix, remote in prefix_to_remote.items():
     if url.startswith(prefix):
