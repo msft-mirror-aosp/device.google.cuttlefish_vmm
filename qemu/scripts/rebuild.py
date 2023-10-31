@@ -912,6 +912,18 @@ def build_task_for_qemu(build: BuildConfig):
       "--prefix=/usr",
       "--target-list=%s" % ",".join(target_list),
       "--disable-plugins",
+      # Cuttlefish is packaged in host archives that are assembled in
+      # `$ANDROID_BUILD_TOP/out/host/linux-x86`.
+      # Binaries are in `./bin` and resources are in `./usr/share` which is
+      # different from QEMU default expectations. Details in b/296286524.
+
+      # Move the binary directory up by one. This path is relative to
+      # `--prefix` above.
+      "-Dbindir=../bin",
+      # Because the canonicalized `bindir` is `/bin` and does not start
+      # with the `--prefix` the `qemu_firmwarepath` is interpreded differently.
+      # Hence we have to rewrite it to work as expected.
+      "-Dqemu_firmwarepath=../usr/share/qemu",
       # `gfxstream` is is only capable to output a dynamic library for now
       # `libgfxstream_backend.so`
       # "--static",
@@ -931,7 +943,7 @@ def build_task_for_qemu_portable(build: BuildConfig):
   build.run_make_install(
       build.build_dir / "qemu", use_DESTDIR=True, dest_dir=package_dir
   )
-  bin_dir = package_dir / "usr" / "bin"
+  bin_dir = package_dir / "bin"
   files = [
       "dest-install/usr/lib/libz.so.1",
       "dest-install/usr/lib/librutabaga_gfx_ffi.so.0",
@@ -953,9 +965,11 @@ def build_task_for_qemu_portable(build: BuildConfig):
     raise FileNotFoundError(f"None of the paths exist: {either_or}")
 
   build.run(["cp", "-t", bin_dir] + files)
+  build.run(["chmod", "a+rx"] + list(bin_dir.glob("*")))
   build.run(["patchelf", "--set-rpath", "$ORIGIN"] + list(bin_dir.glob("*")))
   build.run(
-      ["tar", "-czvf", "qemu-portable.tar.gz", "qemu-portable"], build.build_dir
+      ["tar", "-czvf", "qemu-portable.tar.gz", "-C", "qemu-portable", "."],
+      build.build_dir,
   )
 
 
