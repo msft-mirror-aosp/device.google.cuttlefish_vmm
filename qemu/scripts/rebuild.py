@@ -802,29 +802,41 @@ def build_task_for_libdrm(build: BuildConfig):
 
 
 @project.task([
-    build_task_for_make,
     build_task_for_meson,
     build_task_for_aemu_base,
     build_task_for_flatbuffers,
     build_task_for_libdrm,
 ])
 def build_task_for_gfxstream(build: BuildConfig):
-  dir_name = Path("gfxstream-build")
-  out_dir = build.make_subdir(dir_name)
-  cmd_args = [
-      "cmake",
-      "-DDEPENDENCY_RESOLUTION=SYSTEM",
-      build.third_party_dir / dir_name,
-  ]
-  build.run(cmd_args, dir_name)
-  build.run_make_build(dir_name, ["gfxstream_backend"])
-  build.copy_file(
-      build.clang_dir / "lib" / "libc++.so.1",
-      build.install_dir / "usr" / "lib" / "libc++.so.1",
+  dir_name = Path("gfxstream")
+  src_dir = build.third_party_dir / dir_name
+  build_dir = build.make_subdir(dir_name)
+  build.copy_dir(
+      build.third_party_dir / "egl" / "api" / "EGL",
+      build.sysroot_dir / "usr" / "include" / "EGL",
   )
-  build.copy_file(
-      out_dir / "libgfxstream_backend.so",
-      build.install_dir / "usr" / "lib" / "libgfxstream_backend.so",
+  build.run(
+      [
+          "meson",
+          "setup",
+          f"--prefix={build.install_dir}/usr",
+          build_dir,
+          src_dir,
+      ],
+  )
+  build.run(
+      [
+          "meson",
+          "compile",
+      ],
+      build_dir,
+  )
+  build.run(
+      [
+          "meson",
+          "install",
+      ],
+      build_dir,
   )
 
 
@@ -844,7 +856,7 @@ def build_task_for_rutabaga(build: BuildConfig):
   ]
   env = {
       "CARGO_TARGET_DIR": str(out_dir),
-      "GFXSTREAM_PATH": str(build.build_dir / "gfxstream-build"),
+      "GFXSTREAM_PATH": str(build.build_dir / "gfxstream" / "host"),
       "PATH": f"{build.install_dir}/usr/bin:{os.environ['PATH']}",
       "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER": (
           f"{build.clang_dir}/bin/clang"
@@ -860,8 +872,8 @@ def build_task_for_rutabaga(build: BuildConfig):
       build.install_dir / "usr" / "lib" / "librutabaga_gfx_ffi.so",
   )
   build.run(
-      [ "ln", "-sf", "librutabaga_gfx_ffi.so", "librutabaga_gfx_ffi.so.0"],
-      build.install_dir / "usr" / "lib"
+      ["ln", "-sf", "librutabaga_gfx_ffi.so", "librutabaga_gfx_ffi.so.0"],
+      build.install_dir / "usr" / "lib",
   )
   build.copy_file(
       rutabaga_src_dir / "src" / "share" / "rutabaga_gfx_ffi.pc",
@@ -889,8 +901,9 @@ def build_task_for_rutabaga(build: BuildConfig):
 ])
 def build_task_for_qemu(build: BuildConfig):
   target_list = [
+      "aarch64-softmmu",
       "riscv64-softmmu",
-      # "x86_64-softmmu",
+      "x86_64-softmmu",
   ]
   src_dir = build.third_party_dir / "qemu"
   build_dir = build.make_subdir(Path("qemu"))
@@ -899,6 +912,18 @@ def build_task_for_qemu(build: BuildConfig):
       "--prefix=/usr",
       "--target-list=%s" % ",".join(target_list),
       "--disable-plugins",
+      # Cuttlefish is packaged in host archives that are assembled in
+      # `$ANDROID_BUILD_TOP/out/host/linux-x86`.
+      # Binaries are in `./bin` and resources are in `./usr/share` which is
+      # different from QEMU default expectations. Details in b/296286524.
+
+      # Move the binary directory up by one. This path is relative to
+      # `--prefix` above.
+      "-Dbindir=../bin",
+      # Because the canonicalized `bindir` is `/bin` and does not start
+      # with the `--prefix` the `qemu_firmwarepath` is interpreded differently.
+      # Hence we have to rewrite it to work as expected.
+      "-Dqemu_firmwarepath=../usr/share/qemu",
       # `gfxstream` is is only capable to output a dynamic library for now
       # `libgfxstream_backend.so`
       # "--static",
@@ -918,18 +943,33 @@ def build_task_for_qemu_portable(build: BuildConfig):
   build.run_make_install(
       build.build_dir / "qemu", use_DESTDIR=True, dest_dir=package_dir
   )
-  bin_dir = package_dir / "usr" / "bin"
-  build.run(["patchelf", "--set-rpath", "$ORIGIN"] + list(bin_dir.glob("*")))
-
+  bin_dir = package_dir / "bin"
   files = [
       "dest-install/usr/lib/libz.so.1",
       "dest-install/usr/lib/librutabaga_gfx_ffi.so.0",
-      "dest-install/usr/lib/libgfxstream_backend.so",
-      "dest-install/usr/lib/libc++.so.1",
+      "dest-install/usr/lib64/libc++.so.1",
   ]
+  # Meson install directory depends on the system and differs between podman and
+  # the developer's workstation. Probe the file system to pick the right location.
+  either_or = [
+      "dest-install/usr/lib/x86_64-linux-gnu/libgfxstream_backend.so.0",
+      "dest-install/usr/lib/libgfxstream_backend.so.0",
+  ]
+  try:
+    files.append(
+        next(
+            path for path in either_or if os.path.isfile(build.build_dir / path)
+        )
+    )
+  except StopIteration:
+    raise FileNotFoundError(f"None of the paths exist: {either_or}")
+
   build.run(["cp", "-t", bin_dir] + files)
+  build.run(["chmod", "a+rx"] + list(bin_dir.glob("*")))
+  build.run(["patchelf", "--set-rpath", "$ORIGIN"] + list(bin_dir.glob("*")))
   build.run(
-      ["tar", "-czvf", "qemu-portable.tar.gz", "qemu-portable"], build.build_dir
+      ["tar", "-czvf", "qemu-portable.tar.gz", "-C", "qemu-portable", "."],
+      build.build_dir,
   )
 
 
