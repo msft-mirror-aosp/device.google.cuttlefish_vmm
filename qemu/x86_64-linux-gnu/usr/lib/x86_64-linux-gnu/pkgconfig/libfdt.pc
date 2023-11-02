@@ -1,6 +1,6 @@
 prefix=/usr
 includedir=${prefix}/include
-libdir=${prefix}/lib
+libdir=${prefix}/lib/x86_64-linux-gnu
 
 Name: libfdt
 Description: Flat Device Tree manipulation
