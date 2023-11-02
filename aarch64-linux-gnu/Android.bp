@@ -141,6 +141,12 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
+  name: "swap_monitor.policy_at_aarch64",
+  src: "etc/seccomp/swap_monitor.policy",
+  filename: "swap_monitor.policy",
+  sub_dir: "cuttlefish/aarch64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
   name: "tpm_device.policy_at_aarch64",
   src: "etc/seccomp/tpm_device.policy",
   filename: "tpm_device.policy",

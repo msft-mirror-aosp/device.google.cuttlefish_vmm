@@ -87,6 +87,12 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
+  name: "fw_cfg_device.policy_at_x86_64",
+  src: "etc/seccomp/fw_cfg_device.policy",
+  filename: "fw_cfg_device.policy",
+  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
   name: "gpu_common.policy_at_x86_64",
   src: "etc/seccomp/gpu_common.policy",
   filename: "gpu_common.policy",
