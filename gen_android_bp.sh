@@ -1,10 +1,14 @@
 #!/bin/bash
 #
-# This script must be run in the location of the script!
-#
 # This script generates Android.bp files for this and all subdirs of this
 #
-DIR="${ANDROID_BUILD_TOP}/device/google/cuttlefish_vmm"
+
+set -e
+
+readonly my_name=`basename $0`
+readonly seccomp_archs=("x86_64" "aarch64")
+# under get_arch_dir() in cuttlefish_vmm, where is seccomp?
+readonly subdir="etc/seccomp"
 
 function remove_trailing_slash {
   if [[ $1 == "/" ]]; then
@@ -13,27 +17,6 @@ function remove_trailing_slash {
     echo ${1%/}
   fi
 }
-
-set -o errexit
-
-function check_location() {
-  local my_loc="$(realpath ${DIR})"
-  my_loc=$(remove_trailing_slash ${my_loc})
-
-  local my_pwd="$(realpath $PWD)"
-  my_pwd="$(remove_trailing_slash ${my_pwd})"
-  if [[ "${my_loc}" != "${my_pwd}" ]]; then
-    echo ${my_loc}
-    echo ${my_pwd}
-    >&2 echo "the script location must be run where the script is located"
-    exit 10
-  fi
-}
-
-my_name=`basename $0`
-seccomp_archs=("x86_64" "aarch64")
-# under get_arch_dir() in cuttlefish_vmm, where is seccomp?
-subdir="etc/seccomp"
 
 # define arch dir pattern: e.g. ${ARCH}-linux-gnu
 function get_arch_dir() {
@@ -130,6 +113,16 @@ function gen_module() {
   echo "}"
 }
 
+# Reads lines from the input stream and outputs them with a slashes
+# at the beginning of each line.
+function comment_out() {
+  # Internal Field Separator (IFS) cleared to preserve leading space.
+  # -r predisables backslashe interpretation.
+  while IFS= read -r line; do
+    echo "// ${line}"
+  done
+}
+
 function gen_android_bp4seccomp() {
   local arch="$1"
   local arch_dir="$(get_arch_dir ${arch})"
@@ -164,8 +157,20 @@ for arch_dir in $(get_arch_dir aarch64) $(get_arch_dir x86_64); do
     path="$(dirname $(dirname "$i"))"
     stem="$(basename "$i")"
 
+
     if [[ "crosvm" != "${stem}" ]]; then
       name="${name}_for_crosvm"
+    fi
+
+    # Command used to process gen_module output.
+    comment_or_noop='cat'
+
+    if [[ "x86_64_linux_gnu_crosvm" == "${name}" ]]; then
+      echo '// Note: This is commented out to avoid a conflict with the binary built'
+      echo '// from external/crosvm. This should be uncommented out when backporting to'
+      echo '// older branches with just use the prebuilt and which do not build from'
+      echo '// source.'
+      comment_or_noop="comment_out"
     fi
 
     gen_module "cc_prebuilt_binary" '  ' \
@@ -174,14 +179,17 @@ for arch_dir in $(get_arch_dir aarch64) $(get_arch_dir x86_64); do
       --stem="\"$stem"\" \
       --relative_install_path="\"${path}\"" \
       --defaults="[\"cuttlefish_host\"]" \
-      --check_elf_files="false"
+      --check_elf_files="false" | "${comment_or_noop}"
   done
 done
 }
 
 # main
-check_location
-gen_main_android_bp > $(get_output_file ${DIR})
+
+# Set the current directory to the script location.
+cd "$(dirname "$0")"
+
+gen_main_android_bp > $(get_output_file .)
 for arch in ${seccomp_archs[@]}; do
   arch_dir=$(get_arch_dir ${arch})
   outfile="$(get_output_file ${arch_dir})"
