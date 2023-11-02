@@ -93,14 +93,14 @@ cc_prebuilt_binary {
 // from external/crosvm. This should be uncommented out when backporting to
 // older branches with just use the prebuilt and which do not build from
 // source.
-//cc_prebuilt_binary {
-//  name: "x86_64_linux_gnu_crosvm",
-//  srcs: ["x86_64-linux-gnu/bin/crosvm"],
-//  stem: "crosvm",
-//  relative_install_path: "x86_64-linux-gnu",
-//  defaults: ["cuttlefish_host"],
-//  check_elf_files: false,
-//}
+// cc_prebuilt_binary {
+//   name: "x86_64_linux_gnu_crosvm",
+//   srcs: ["x86_64-linux-gnu/bin/crosvm"],
+//   stem: "crosvm",
+//   relative_install_path: "x86_64-linux-gnu",
+//   defaults: ["cuttlefish_host"],
+//   check_elf_files: false,
+// }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libdrm.so.2_for_crosvm",
   srcs: ["x86_64-linux-gnu/bin/libdrm.so.2"],
