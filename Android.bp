@@ -93,14 +93,14 @@ cc_prebuilt_binary {
 // from external/crosvm. This should be uncommented out when backporting to
 // older branches with just use the prebuilt and which do not build from
 // source.
-//cc_prebuilt_binary {
-//  name: "x86_64_linux_gnu_crosvm",
-//  srcs: ["x86_64-linux-gnu/bin/crosvm"],
-//  stem: "crosvm",
-//  relative_install_path: "x86_64-linux-gnu",
-//  defaults: ["cuttlefish_host"],
-//  check_elf_files: false,
-//}
+// cc_prebuilt_binary {
+//   name: "x86_64_linux_gnu_crosvm",
+//   srcs: ["x86_64-linux-gnu/bin/crosvm"],
+//   stem: "crosvm",
+//   relative_install_path: "x86_64-linux-gnu",
+//   defaults: ["cuttlefish_host"],
+//   check_elf_files: false,
+// }
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libdrm.so.2_for_crosvm",
   srcs: ["x86_64-linux-gnu/bin/libdrm.so.2"],
@@ -164,4 +164,71 @@ cc_prebuilt_binary {
   relative_install_path: "x86_64-linux-gnu",
   defaults: ["cuttlefish_host"],
   check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_libc++.so.1_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/libc++.so.1"],
+  stem: "libc++.so.1",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_libgfxstream_backend.so.0_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/libgfxstream_backend.so.0"],
+  stem: "libgfxstream_backend.so.0",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_librutabaga_gfx_ffi.so.0_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/librutabaga_gfx_ffi.so.0"],
+  stem: "librutabaga_gfx_ffi.so.0",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_libz.so.1_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/libz.so.1"],
+  stem: "libz.so.1",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_qemu-system-aarch64_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/qemu-system-aarch64"],
+  stem: "qemu-system-aarch64",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_qemu-system-riscv64_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/qemu-system-riscv64"],
+  stem: "qemu-system-riscv64",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_qemu-system-x86_64_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/qemu-system-x86_64"],
+  stem: "qemu-system-x86_64",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+prebuilt_usr_share_host {
+  name: "x86_64_efi-virtio.rom_resource_for_qemu",
+  src: "qemu/x86_64-linux-gnu/usr/share/qemu/efi-virtio.rom",
+  filename: "efi-virtio.rom",
+  sub_dir: "qemu",
+}
+prebuilt_usr_share_host {
+  name: "x86_64_en-us_resource_for_qemu",
+  src: "qemu/x86_64-linux-gnu/usr/share/qemu/keymaps/en-us",
+  filename: "en-us",
+  sub_dir: "qemu/keymaps",
+}
+prebuilt_usr_share_host {
+  name: "x86_64_opensbi-riscv64-generic-fw_dynamic.bin_resource_for_qemu",
+  src: "qemu/x86_64-linux-gnu/usr/share/qemu/opensbi-riscv64-generic-fw_dynamic.bin",
+  filename: "opensbi-riscv64-generic-fw_dynamic.bin",
+  sub_dir: "qemu",
 }
