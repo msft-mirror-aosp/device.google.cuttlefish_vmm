@@ -89,7 +89,6 @@ install_packages() {
       ninja-build \
       pkg-config \
       protobuf-compiler \
-      python \
       python3 \
       python3-pip \
       texinfo \
@@ -97,6 +96,9 @@ install_packages() {
       xmlto \
       xutils-dev # Needed to pacify autogen.sh for libepoxy
   mkdir -p "${TOOLS_DIR}"
+
+  # Repo needs python3 but python-is-python3 package not available:
+  sudo ln -s -f /usr/bin/python3 /usr/bin/python
 
   curl https://storage.googleapis.com/git-repo-downloads/repo > "${TOOLS_DIR}/repo"
   chmod a+x "${TOOLS_DIR}/repo"
@@ -350,11 +352,19 @@ compile_gfxstream() {
   mkdir "${dist_dir}"
   cd "${dist_dir}"
 
-  cmake .. -G Ninja -DDEPENDENCY_RESOLUTION=AOSP
+  cmake .. \
+    -G Ninja \
+    -DBUILD_GRAPHICS_DETECTOR=ON \
+    -DDEPENDENCY_RESOLUTION=AOSP
+
   ninja
+
+  chmod +x "${dist_dir}"/gfxstream_graphics_detector
+  cp -a "${dist_dir}"/gfxstream_graphics_detector "${OUTPUT_BIN_DIR}"
+  debuglink gfxstream_graphics_detector
+
   chmod +x "${dist_dir}"/libgfxstream_backend.so
   cp -a "${dist_dir}"/libgfxstream_backend.so "${WORKING_DIR}"/usr/lib
-
   cp -a "${WORKING_DIR}"/usr/lib/libgfxstream_backend.so "${OUTPUT_BIN_DIR}"
   debuglink libgfxstream_backend.so
 }
