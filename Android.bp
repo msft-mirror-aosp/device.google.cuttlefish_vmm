@@ -26,6 +26,14 @@ cc_prebuilt_binary {
   check_elf_files: false,
 }
 cc_prebuilt_binary {
+  name: "aarch64_linux_gnu_gfxstream_graphics_detector_for_crosvm",
+  srcs: ["aarch64-linux-gnu/bin/gfxstream_graphics_detector"],
+  stem: "gfxstream_graphics_detector",
+  relative_install_path: "aarch64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
   name: "aarch64_linux_gnu_libdrm.so.2_for_crosvm",
   srcs: ["aarch64-linux-gnu/bin/libdrm.so.2"],
   stem: "libdrm.so.2",
@@ -101,6 +109,14 @@ cc_prebuilt_binary {
 //   defaults: ["cuttlefish_host"],
 //   check_elf_files: false,
 // }
+cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_gfxstream_graphics_detector_for_crosvm",
+  srcs: ["x86_64-linux-gnu/bin/gfxstream_graphics_detector"],
+  stem: "gfxstream_graphics_detector",
+  relative_install_path: "x86_64-linux-gnu",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
 cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libdrm.so.2_for_crosvm",
   srcs: ["x86_64-linux-gnu/bin/libdrm.so.2"],
