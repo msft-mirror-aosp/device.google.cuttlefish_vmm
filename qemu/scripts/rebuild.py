@@ -921,7 +921,7 @@ def build_task_for_qemu(build: BuildConfig):
       # `--prefix` above.
       "-Dbindir=../bin",
       # Because the canonicalized `bindir` is `/bin` and does not start
-      # with the `--prefix` the `qemu_firmwarepath` is interpreded differently.
+      # with the `--prefix` the `qemu_firmwarepath` is interpreted differently.
       # Hence we have to rewrite it to work as expected.
       "-Dqemu_firmwarepath=../usr/share/qemu",
       # `gfxstream` is is only capable to output a dynamic library for now
@@ -968,7 +968,14 @@ def build_task_for_qemu_portable(build: BuildConfig):
   build.run(["chmod", "a+rx"] + list(bin_dir.glob("*")))
   build.run(["patchelf", "--set-rpath", "$ORIGIN"] + list(bin_dir.glob("*")))
   build.run(
-      ["tar", "-czvf", "qemu-portable.tar.gz", "-C", "qemu-portable", "."],
+      [
+          "tar",
+          "-czvf",
+          "qemu-portable.tar.gz",
+          "--directory",
+          "qemu-portable",
+          ".",
+      ],
       build.build_dir,
   )
 
