@@ -46,13 +46,16 @@ The build has been tested with a small Debian10 image e.g.:
 
 ```sh
 mkdir /tmp/qemu-build
-podman run --interactive --tty --name qemu-build \
-   --volume .:/src:O \
-   --volume /tmp/qemu-build:/out \
-   docker.io/debian:10-slim
+podman run --replace --pids-limit=-1 \
+  --interactive --tty \
+  --name qemu-build \
+  --volume .:/src:O \
+  --volume /tmp/qemu-build:/out \
+  docker.io/debian:10-slim
 apt-get update
-apt-get -qy install autoconf libtool texinfo
-/src/qemu/scripts/rebuild.sh --build-dir /out --run-tests
+apt-get -qy install autoconf libtool texinfo libgbm-dev
+
+/src/qemu/third_party/python/bin/python3 /src/qemu/scripts/rebuild.py --build-dir /out --run-tests
 ```
 
 Note: `/src` is mounted with a file overlay so that cargo can write
