@@ -187,6 +187,7 @@ def crosvm_binaries(arch: Architecture) -> Iterator[Path]:
     """Lists crosvm binary paths."""
     dir = arch.dir() / "bin"
     yield dir / "crosvm"
+    yield dir / "gfxstream_graphics_detector"
     yield dir / "libminijail.so"
     yield dir / "libgfxstream_backend.so"
     yield from dir.glob("*.so.?")
