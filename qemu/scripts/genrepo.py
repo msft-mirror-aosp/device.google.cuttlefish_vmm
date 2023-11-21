@@ -130,6 +130,12 @@ REPO_MAPPING = {
     "https://gitlab.gnome.org/GNOME/gvdb.git": (
         "https://android.googlesource.com/platform/external/gvdb"
     ),
+    "https://github.com/anholt/libepoxy.git": (
+        "https://android.googlesource.com/platform/external/libepoxy"
+    ),
+    "https://gitlab.freedesktop.org/virgl/virglrenderer.git": (
+        "https://android.googlesource.com/platform/external/virglrenderer"
+    ),
 }
 
 
