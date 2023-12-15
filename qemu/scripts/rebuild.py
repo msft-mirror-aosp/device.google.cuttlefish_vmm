@@ -415,12 +415,17 @@ def build_task_for_meson(build: BuildConfig):
 @project.task([])
 def build_task_for_rust(build: BuildConfig):
   log("Install prebuilt rust.")
-  src_rust_dir = build.prebuilts_dir / "rust" / "linux-x86" / "1.65.0"
+  src_rust_dir = build.prebuilts_dir / "rust" / "linux-x86" / "1.73.0"
   dst_rust_dir = build.install_dir / "usr"
   for d in ("bin", "lib", "lib64", "share"):
     src_dir = src_rust_dir / d
     dst_dir = dst_rust_dir / d
     build.copy_dir(src_dir, dst_dir)
+  build.run(
+      ["ln", "-sf", "libc++.so", "libc++.so.1"],
+      sub_build_dir=dst_rust_dir / "lib64",
+      env={},
+  )
 
 
 @project.task([build_task_for_sysroot])
@@ -883,6 +888,7 @@ def build_task_for_rutabaga(build: BuildConfig):
   build.run(
       ["ln", "-sf", "librutabaga_gfx_ffi.so", "librutabaga_gfx_ffi.so.0"],
       build.install_dir / "usr" / "lib",
+      env={}
   )
   build.copy_file(
       rutabaga_src_dir / "src" / "share" / "rutabaga_gfx_ffi.pc",
