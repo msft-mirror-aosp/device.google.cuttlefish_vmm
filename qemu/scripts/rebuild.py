@@ -1048,6 +1048,7 @@ def build_task_for_qemu_portable(build: BuildConfig):
   )
   bin_dir = package_dir / "bin"
   files = [
+      "dest-install/usr/lib/libgbm.so.1",
       "dest-install/usr/lib/libz.so.1",
       "dest-install/usr/lib/libepoxy.so.0",
       "dest-install/usr/lib/libvirglrenderer.so.1",
