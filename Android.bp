@@ -168,6 +168,13 @@ cc_prebuilt_binary {
   check_elf_files: false,
 }
 cc_prebuilt_binary {
+  name: "x86_64_linux_gnu_libgbm.so.1_binary_for_qemu",
+  srcs: ["qemu/x86_64-linux-gnu/bin/libgbm.so.1"],
+  stem: "libgbm.so.1",
+  defaults: ["cuttlefish_host"],
+  check_elf_files: false,
+}
+cc_prebuilt_binary {
   name: "x86_64_linux_gnu_libgbm.so.1_for_crosvm",
   srcs: ["x86_64-linux-gnu/bin/libgbm.so.1"],
   stem: "libgbm.so.1",
