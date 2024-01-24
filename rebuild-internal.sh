@@ -391,13 +391,18 @@ EOF
   # which breaks the preferred search path for libdrm.so
   sed -i '0,/pkg_config::Config::new().probe("libdrm")?;/{/pkg_config::Config::new().probe("libdrm")?;/d;}' rutabaga_gfx/build.rs
 
+  # Workaround rutabaga build thinking it needs at later version of virglrenderer.
+  sed -i 's/atleast_version("1.0.0")/atleast_version("0.10.0")/g' rutabaga_gfx/build.rs
+
   local crosvm_features=audio,gdb,gpu,composite-disk,usb,virgl_renderer
   if [[ $BUILD_GFXSTREAM -eq 1 ]]; then
       crosvm_features+=,gfxstream
   fi
 
-  GFXSTREAM_PATH="${WORKING_DIR}/usr/lib" \
+  CROSVM_USE_SYSTEM_MINIGBM=1 \
   CROSVM_USE_SYSTEM_VIRGLRENDERER=1 \
+  GFXSTREAM_PATH="${WORKING_DIR}/usr/lib" \
+  PKG_CONFIG_PATH="${WORKING_DIR}/usr/lib/pkgconfig" \
   RUSTFLAGS="-C link-arg=-Wl,-rpath,\$ORIGIN -C link-arg=${WORKING_DIR}/usr/lib/libdrm.so" \
     cargo build --features ${crosvm_features}
 

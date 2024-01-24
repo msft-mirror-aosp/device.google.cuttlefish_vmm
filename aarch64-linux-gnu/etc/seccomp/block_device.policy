@@ -6,6 +6,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# This is an allow list of syscalls for most of crosvm devices.
+#
+# Note that some device policy files don't depend on this policy file
+# because of some conflicts such as gpu_common.policy.
+# If you want to modify policies for all the devices, please modify
+# not only this file but also other *_common.policy files.
+
 brk: 1
 clock_gettime: 1
 clone: arg0 & CLONE_THREAD
@@ -73,6 +80,8 @@ fallocate: 1
 fdatasync: 1
 fstat: 1
 fsync: 1
+# 0x1277 == BLKDISCARD.
+ioctl: arg1 == 0x1277
 openat: return ENOENT
 newfstatat: 1
 preadv: 1

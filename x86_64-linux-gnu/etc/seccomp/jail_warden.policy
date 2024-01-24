@@ -9,9 +9,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# This is an allow list of syscalls for most of crosvm devices.
+#
+# Note that some device policy files don't depend on this policy file
+# because of some conflicts such as gpu_common.policy.
+# If you want to modify policies for all the devices, please modify
+# not only this file but also other *_common.policy files.
+
 brk: 1
 clock_gettime: 1
-clone: arg0 & CLONE_THREAD
+# ANDROID: modified to 1 because of duplicate error with jail_warden
+clone: 1
 clone3: 1
 close: 1
 dup2: 1
@@ -34,11 +42,14 @@ io_uring_register: 1
 io_uring_enter: 1
 kill: 1
 lseek: 1
-madvise: arg2 == MADV_DONTNEED || arg2 == MADV_DONTDUMP || arg2 == MADV_REMOVE || arg2 == MADV_MERGEABLE || arg2 == MADV_FREE
+# ANDROID: modified to 1 because of duplicate error with jail_warden
+madvise: 1
 membarrier: 1
 memfd_create: 1
-mmap: arg2 in ~PROT_EXEC
-mprotect: arg2 in ~PROT_EXEC
+# ANDROID: added PROT_WRITE because of duplicate error with jail_warden
+mmap: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
+# ANDROID: added PROT_WRITE because of duplicate error with jail_warden
+mprotect: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
 mremap: 1
 munmap: 1
 nanosleep: 1
@@ -80,7 +91,8 @@ capget: 1
 capset: 1
 chdir: 1
 chroot: 1
-clone: 1
+# ANDROID: merged with entry in common_device.policy
+# clone: 1
 fchdir: 1
 getdents64: 1
 #ioctl: FIONBIO, SIOCGIFMTU, SIOCSIFFLAGS, SIOCGIFFLAGS, TCGETS, TUNSETIFF
@@ -95,10 +107,13 @@ arg1 == 0x400454d8 || \
 arg1 == 0x400454d0 || \
 arg1 == 0xc018aa3f || \
 arg1 == 0xaa00
-madvise: 1
-mmap: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
+# ANDROID: merged with entry in common_device.policy
+# madvise: 1
+# ANDROID: merged with entry in common_device.policy
+# mmap: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
 mount: 1
-mprotect: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
+# ANDROID: merged with entry in common_device.policy
+# mprotect: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
 newfstatat: 1
 openat: 1
 pivot_root: 1
