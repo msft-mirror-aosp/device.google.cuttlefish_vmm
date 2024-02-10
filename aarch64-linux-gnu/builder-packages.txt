@@ -569,7 +569,7 @@ sensible-utils	0.0.12
 sgml-base	1.29
 sgml-data	2.0.11
 shared-mime-info	1.10-1
-sudo	1.8.27-1+deb10u5
+sudo	1.8.27-1+deb10u6
 sysvinit-utils	2.93-8
 t1utils	1.41-3
 tar	1.30+dfsg-6
