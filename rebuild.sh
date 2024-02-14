@@ -8,6 +8,10 @@
 # INTERNAL_IP can be set to --internal-ip run on a GCE instance
 # The instance will need --scope compute-rw
 
+if [ -z "${ANDROID_BUILD_TOP}" ]; then
+  echo "ANDROID_BUILD_TOP is not set, did you forget to lunch?" && exit 1
+fi
+
 source "${ANDROID_BUILD_TOP}/external/shflags/shflags"
 DIR="${ANDROID_BUILD_TOP}/device/google/cuttlefish_vmm"
 
