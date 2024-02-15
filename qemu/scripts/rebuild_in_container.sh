@@ -50,12 +50,16 @@ readonly COMMAND="apt-get update && \
 apt-get -qy install autoconf libtool texinfo libgbm-dev && \
 /src/qemu/third_party/python/bin/python3 /src/qemu/scripts/rebuild.py --build-dir /out"
 
+# Note: `/src` is mounted with a file overlay so that cargo can write
+# `third_party/crossvm/rutabaga_gfx/ffi/Cargo.lock` file. We didn't find
+# a way to prevent cargo from writing it.
+
 podman run --name qemu-build \
     --replace \
     --pids-limit=-1 \
     --volume "${SRC_DIR}:/src:O" \
     --volume "${WORK_DIR}:/out" \
-    docker.io/debian:10-slim \
+    docker.io/debian:11-slim \
     bash -c "${COMMAND}"
 
 if [ "$FROM_EXISTING_SOURCES" -eq 0 ]; then
