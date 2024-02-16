@@ -881,6 +881,7 @@ def build_task_for_rutabaga(build: BuildConfig):
   }
   rutabaga_src_dir = build.third_party_dir / "crosvm" / "rutabaga_gfx" / "ffi"
   build.run(cmd_args, rutabaga_src_dir, env)
+
   build.copy_file(
       out_dir / "release" / "librutabaga_gfx_ffi.so",
       build.install_dir / "usr" / "lib" / "librutabaga_gfx_ffi.so",
@@ -891,7 +892,7 @@ def build_task_for_rutabaga(build: BuildConfig):
       env={}
   )
   build.copy_file(
-      rutabaga_src_dir / "src" / "share" / "rutabaga_gfx_ffi.pc",
+      out_dir / "release" / "rutabaga_gfx_ffi.pc",
       build.install_dir / "usr" / "lib" / "pkgconfig" / "rutabaga_gfx_ffi.pc",
   )
   build.copy_file(
