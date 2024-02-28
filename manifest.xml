@@ -18,7 +18,7 @@
   <project groups="gfxstream" name="platform/external/angle" path="external/angle" revision="2662abb218d15807856f25b93e100bdb10e0db45"/>
   <project groups="gfxstream" name="platform/external/flatbuffers" path="external/flatbuffers" revision="ecd19dd48a97b9e89fc9f387de5dce7e679e8077"/>
   <project groups="gfxstream" name="platform/external/lz4" path="external/lz4" revision="99b28c87054679e66517c9c3c89fe99654e15cfc"/>
-  <project groups="gfxstream" name="platform/hardware/google/aemu" path="hardware/google/aemu" revision="2a5ed0c0c3191176558f5b30b537708704f198ae"/>
-  <project groups="gfxstream" name="platform/hardware/google/gfxstream" path="hardware/google/gfxstream" revision="fc49c32b345f00f7ccd6bdead28f5a64428a4ecb"/>
+  <project groups="gfxstream" name="platform/hardware/google/aemu" path="hardware/google/aemu" revision="eecdb3d3c118ff96c1e93f825887239aa4b631bb"/>
+  <project groups="gfxstream" name="platform/hardware/google/gfxstream" path="hardware/google/gfxstream" revision="f044f011451e3faea7388a768f7f8d608e2344a6"/>
 
 </manifest>
