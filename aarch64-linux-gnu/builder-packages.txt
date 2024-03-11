@@ -384,7 +384,7 @@ libtext-unidecode-perl	1.30-1
 libthai-data	0.1.28-2
 libthai0:arm64	0.1.28-2
 libtie-ixhash-perl	1.23-2
-libtiff5:arm64	4.1.0+git191117-2~deb10u8
+libtiff5:arm64	4.1.0+git191117-2~deb10u9
 libtimedate-perl	2.3000-2+deb10u1
 libtinfo6:arm64	6.1+20181013-2+deb10u5
 libtk8.6:arm64	8.6.9-2
