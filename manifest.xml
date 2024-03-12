@@ -5,7 +5,7 @@
   <manifest-server url="http://android-smartsync.corp.google.com/android.googlesource.com/manifestserver"/>
 
   <!-- Crosvm Dependencies -->
-  <project groups="crosvm" name="platform/external/crosvm" path="platform/crosvm" revision="345c5a3c4c90cbddc5a901e3ddd7f013e4cb7611"/>
+  <project groups="crosvm" name="platform/external/crosvm" path="platform/crosvm" revision="62e8315f86691315b526e0c1e08873a9ee867c8d"/>
   <project groups="crosvm" name="platform/external/libdrm" path="external/libdrm" revision="061d95fa324fb69af15c28d39464cd1297f2f1ba"/>
   <project groups="crosvm" name="platform/external/libepoxy" path="third_party/libepoxy" revision="d2758901de61a18f099696d04e5b33bb790cc456"/>
   <project groups="crosvm" name="platform/external/libffi" path="third_party/libffi" revision="479bc8d487cc34eac90a0fd1ca16ce1f23285ea1"/>

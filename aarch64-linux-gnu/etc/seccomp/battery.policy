@@ -75,8 +75,14 @@ uname: 1
 # userfaultfd: 1
 # # 0xc018aa3f == UFFDIO_API, 0xaa00 == USERFAULTFD_IOC_NEW
 # ioctl: arg1 == 0xc018aa3f || arg1 == 0xaa00
+
+# Syscalls used by power_monitor's powerd implementation.
+clock_getres: 1
 connect: 1
 geteuid: 1
+getrandom: 1
+getresgid: 1
+getresuid: 1
 getsockname: 1
 prctl: arg0 == PR_SET_NAME
 socket: arg0 == AF_UNIX

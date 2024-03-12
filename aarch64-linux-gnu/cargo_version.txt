@@ -1,8 +1,9 @@
-cargo 1.68.2 (6feb7c9cf 2023-03-26)
-release: 1.68.2
-commit-hash: 6feb7c9cfc0c5604732dba75e4c3b2dbea38e8d8
-commit-date: 2023-03-26
+cargo 1.73.0 (9c4383fb5 2023-08-26)
+release: 1.73.0
+commit-hash: 9c4383fb55986096b414d98125421ab87b5fd642
+commit-date: 2023-08-26
 host: aarch64-unknown-linux-gnu
-libgit2: 1.5.0 (sys:0.16.0 vendored)
-libcurl: 7.86.0-DEV (sys:0.4.59+curl-7.86.0 vendored ssl:OpenSSL/1.1.1q)
+libgit2: 1.6.4 (sys:0.17.2 vendored)
+libcurl: 8.2.1-DEV (sys:0.4.65+curl-8.2.1 vendored ssl:OpenSSL/1.1.1u)
+ssl: OpenSSL 1.1.1u  30 May 2023
 os: Debian 10 (buster) [64-bit]
