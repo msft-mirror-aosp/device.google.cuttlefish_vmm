@@ -153,6 +153,12 @@ prebuilt_usr_share_host {
   sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
 }
 prebuilt_usr_share_host {
+  name: "pvclock_device.policy_at_x86_64",
+  src: "etc/seccomp/pvclock_device.policy",
+  filename: "pvclock_device.policy",
+  sub_dir: "cuttlefish/x86_64-linux-gnu/seccomp",
+}
+prebuilt_usr_share_host {
   name: "rng_device.policy_at_x86_64",
   src: "etc/seccomp/rng_device.policy",
   filename: "rng_device.policy",

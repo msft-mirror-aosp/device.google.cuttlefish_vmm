@@ -113,6 +113,9 @@ userfaultfd: 1
 # 0xc018aa3f == UFFDIO_API, 0xaa00 == USERFAULTFD_IOC_NEW
 # ioctl: arg1 == 0xc018aa3f || arg1 == 0xaa00
 
+## Rules for mali shader dump (debug workflow)
+mkdirat: 1
+
 clone: arg0 & CLONE_THREAD
 # Used to connect to wayland. arg0 == AF_UNIX && arg1 == SOCK_STREAM|SOCK_CLOEXEC
 socket: arg0 == 1 && arg1 == 0x80001 && arg2 == 0
