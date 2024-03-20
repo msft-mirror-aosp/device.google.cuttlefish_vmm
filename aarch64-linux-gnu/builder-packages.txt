@@ -16,7 +16,7 @@ ca-certificates	20200601~deb10u2
 coreutils	8.30-3
 cpp	4:8.3.0-1
 cpp-8	8.3.0-6
-curl	7.64.0-4+deb10u8
+curl	7.64.0-4+deb10u9
 dash	0.5.10.2-5
 dblatex	0.3.10-2
 dblatex-doc	0.3.10-2
@@ -125,8 +125,8 @@ libcom-err2:arm64	1.44.5-1+deb10u3
 libcups2:arm64	2.2.10-6+deb10u9
 libcupsfilters1:arm64	1.21.6-5+deb10u1
 libcupsimage2:arm64	2.2.10-6+deb10u9
-libcurl3-gnutls:arm64	7.64.0-4+deb10u8
-libcurl4:arm64	7.64.0-4+deb10u8
+libcurl3-gnutls:arm64	7.64.0-4+deb10u9
+libcurl4:arm64	7.64.0-4+deb10u9
 libdata-dump-perl	1.23-1
 libdata-optlist-perl	0.110-1
 libdatrie1:arm64	0.2.12-2
@@ -203,7 +203,7 @@ libglvnd0:arm64	1.1.0-1
 libglx-mesa0:arm64	18.3.6-2+deb10u1
 libglx0:arm64	1.1.0-1
 libgmp10:arm64	2:6.1.2+dfsg-4+deb10u1
-libgnutls30:arm64	3.6.7-4+deb10u11
+libgnutls30:arm64	3.6.7-4+deb10u12
 libgomp1:arm64	8.3.0-6
 libgpg-error0:arm64	1.35-1
 libgpm2:arm64	1.20.7-5
@@ -572,7 +572,7 @@ shared-mime-info	1.10-1
 sudo	1.8.27-1+deb10u6
 sysvinit-utils	2.93-8
 t1utils	1.41-3
-tar	1.30+dfsg-6
+tar	1.30+dfsg-6+deb10u1
 tcl	8.6.9+1
 tcl8.6	8.6.9+dfsg-2
 tex-common	6.11
