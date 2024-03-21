@@ -1,5 +1,5 @@
 Default host: x86_64-unknown-linux-gnu
-rustup home:  /home/natsu/.rustup
+rustup home:  /home/fmayle/.rustup
 
 installed toolchains
 --------------------
