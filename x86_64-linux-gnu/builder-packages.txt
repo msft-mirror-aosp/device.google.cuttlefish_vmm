@@ -21,7 +21,7 @@ cpp-8-aarch64-linux-gnu	8.3.0-2cross1
 cpp-aarch64-linux-gnu	4:8.3.0-1
 cross-config	2.6.15-3
 crossbuild-essential-arm64	12.6
-curl	7.64.0-4+deb10u8
+curl	7.64.0-4+deb10u9
 dash	0.5.10.2-5
 dblatex	0.3.10-2
 dblatex-doc	0.3.10-2
@@ -143,8 +143,8 @@ libconfig-inifiles-perl	3.000001-1
 libcups2:amd64	2.2.10-6+deb10u9
 libcupsfilters1:amd64	1.21.6-5+deb10u1
 libcupsimage2:amd64	2.2.10-6+deb10u9
-libcurl3-gnutls:amd64	7.64.0-4+deb10u8
-libcurl4:amd64	7.64.0-4+deb10u8
+libcurl3-gnutls:amd64	7.64.0-4+deb10u9
+libcurl4:amd64	7.64.0-4+deb10u9
 libdata-dump-perl	1.23-1
 libdata-optlist-perl	0.110-1
 libdatrie1:amd64	0.2.12-2
@@ -222,7 +222,7 @@ libglvnd0:amd64	1.1.0-1
 libglx-mesa0:amd64	18.3.6-2+deb10u1
 libglx0:amd64	1.1.0-1
 libgmp10:amd64	2:6.1.2+dfsg-4+deb10u1
-libgnutls30:amd64	3.6.7-4+deb10u10
+libgnutls30:amd64	3.6.7-4+deb10u12
 libgomp1:amd64	8.3.0-6
 libgomp1-arm64-cross	8.3.0-2cross1
 libgpg-error0:amd64	1.35-1
@@ -536,8 +536,8 @@ mesa-common-dev:amd64	18.3.6-2+deb10u1
 mime-support	3.62
 mount	2.33.1-0.1
 nasm	2.14-1
-ncurses-base	6.1+20181013-2+deb10u3
-ncurses-bin	6.1+20181013-2+deb10u3
+ncurses-base	6.1+20181013-2+deb10u5
+ncurses-bin	6.1+20181013-2+deb10u5
 netbase	5.6
 ninja-build	1.8.2-1
 openssh-client	1:7.9p1-10+deb10u4
@@ -603,10 +603,10 @@ sensible-utils	0.0.12
 sgml-base	1.29
 sgml-data	2.0.11
 shared-mime-info	1.10-1
-sudo	1.8.27-1+deb10u5
+sudo	1.8.27-1+deb10u6
 sysvinit-utils	2.93-8
 t1utils	1.41-3
-tar	1.30+dfsg-6
+tar	1.30+dfsg-6+deb10u1
 tcl	8.6.9+1
 tcl8.6	8.6.9+dfsg-2
 tex-common	6.11
@@ -628,7 +628,7 @@ texlive-science	2018.20190227-2
 tipa	2:1.3-20
 tk	8.6.9+1
 tk8.6	8.6.9-2
-tzdata	2021a-0+deb10u11
+tzdata	2021a-0+deb10u12
 ucf	3.0038+nmu1
 unzip	6.0-23+deb10u3
 util-linux	2.33.1-0.1
