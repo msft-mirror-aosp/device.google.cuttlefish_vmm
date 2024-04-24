@@ -184,6 +184,7 @@ def GetAllSubmodules(path):
 def MatchProject(url):
   prefix_to_remote = {
       "https://android.googlesource.com/": AOSP_HOST,
+      "sso://android/": AOSP_HOST,
       "persistent-https://android.git.corp.google.com/": AOSP_HOST,
   }
   for prefix, remote in prefix_to_remote.items():
