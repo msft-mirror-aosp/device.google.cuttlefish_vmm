@@ -9,7 +9,7 @@ bash	5.0-4
 binutils	2.31.1-16
 binutils-aarch64-linux-gnu	2.31.1-16
 binutils-common:arm64	2.31.1-16
-bsdutils	1:2.33.1-0.1
+bsdutils	1:2.33.1-0.1+deb10u1
 build-essential	12.6
 bzip2	1.0.6-9.2~deb10u2
 ca-certificates	20200601~deb10u2
@@ -35,7 +35,7 @@ dpkg	1.19.8
 dpkg-dev	1.19.8
 e2fsprogs	1.44.5-1+deb10u3
 fakeroot	1.23-1
-fdisk	2.33.1-0.1
+fdisk	2.33.1-0.1+deb10u1
 file	1:5.35-4+deb10u2
 findutils	4.6.0+git+20190209-2
 fontconfig	2.13.1-2
@@ -100,7 +100,7 @@ libavahi-common3:arm64	0.7-4+deb10u3
 libb-hooks-endofscope-perl	0.24-1
 libb-hooks-op-check-perl	0.22-1+b1
 libbinutils:arm64	2.31.1-16
-libblkid1:arm64	2.33.1-0.1
+libblkid1:arm64	2.33.1-0.1+deb10u1
 libbrotli1:arm64	1.0.7-2+deb10u1
 libbsd0:arm64	0.9.1-2+deb10u1
 libbz2-1.0:arm64	1.0.6-9.2~deb10u2
@@ -160,11 +160,11 @@ libencode-locale-perl	1.05-1
 liberror-perl	0.17027-2
 libeval-closure-perl	0.14-1
 libexception-class-perl	1.44-1
-libexpat1:arm64	2.2.6-2+deb10u6
-libexpat1-dev:arm64	2.2.6-2+deb10u6
+libexpat1:arm64	2.2.6-2+deb10u7
+libexpat1-dev:arm64	2.2.6-2+deb10u7
 libext2fs2:arm64	1.44.5-1+deb10u3
 libfakeroot:arm64	1.23-1
-libfdisk1:arm64	2.33.1-0.1
+libfdisk1:arm64	2.33.1-0.1+deb10u1
 libfdt-dev	1.4.7-4
 libfdt1:arm64	1.4.7-4
 libffi6:arm64	3.2.1-9
@@ -184,7 +184,7 @@ libgbm1:arm64	18.3.6-2+deb10u1
 libgcc-8-dev:arm64	8.3.0-6
 libgcc1:arm64	1:8.3.0-6
 libgcrypt20:arm64	1.8.4-5+deb10u1
-libgd3:arm64	2.2.5-5.2
+libgd3:arm64	2.2.5-5.2+deb10u1
 libgdbm-compat4:arm64	1.18.1-4
 libgdbm6:arm64	1.18.1-4
 libgirepository-1.0-1:arm64	1.58.3-2
@@ -276,7 +276,7 @@ libmime-lite-perl	3.030-2
 libmime-types-perl	2.17-1
 libmodule-implementation-perl	0.09-1
 libmodule-runtime-perl	0.016-1
-libmount1:arm64	2.33.1-0.1
+libmount1:arm64	2.33.1-0.1+deb10u1
 libmpc3:arm64	1.1.0-1
 libmpdec2:arm64	2.4.2-2
 libmpfr6:arm64	4.0.2-1
@@ -355,7 +355,7 @@ libsensors5:arm64	1:3.5.0-3
 libsepol1:arm64	2.8-1
 libsigsegv2:arm64	2.12-2
 libsm6:arm64	2:1.2.3-1
-libsmartcols1:arm64	2.33.1-0.1
+libsmartcols1:arm64	2.33.1-0.1+deb10u1
 libsombok3:arm64	2.4.0-2
 libspecio-perl	0.43-1
 libsqlite3-0:arm64	3.27.2-3+deb10u2
@@ -400,7 +400,7 @@ libusb-1.0-0:arm64	2:1.0.22-2
 libusb-1.0-0-dev:arm64	2:1.0.22-2
 libusb-1.0-doc	2:1.0.22-2
 libutempter0:arm64	1.1.6-3
-libuuid1:arm64	2.33.1-0.1
+libuuid1:arm64	2.33.1-0.1+deb10u1
 libvariable-magic-perl	0.62-1+b1
 libwayland-bin	1.16.0-1
 libwayland-client0:arm64	1.16.0-1
@@ -500,7 +500,7 @@ manpages-dev	4.16-2
 mawk	1.3.3-17+b3
 mesa-common-dev:arm64	18.3.6-2+deb10u1
 mime-support	3.62
-mount	2.33.1-0.1
+mount	2.33.1-0.1+deb10u1
 nasm	2.14-1
 ncurses-base	6.1+20181013-2+deb10u5
 ncurses-bin	6.1+20181013-2+deb10u5
@@ -594,10 +594,10 @@ texlive-science	2018.20190227-2
 tipa	2:1.3-20
 tk	8.6.9+1
 tk8.6	8.6.9-2
-tzdata	2021a-0+deb10u12
+tzdata	2024a-0+deb10u1
 ucf	3.0038+nmu1
 unzip	6.0-23+deb10u3
-util-linux	2.33.1-0.1
+util-linux	2.33.1-0.1+deb10u1
 wayland-protocols	1.17-1
 x11-common	1:7.7+19
 x11-utils	7.7+4

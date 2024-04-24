@@ -177,8 +177,8 @@ libencode-locale-perl	1.05-1
 liberror-perl	0.17027-2
 libeval-closure-perl	0.14-1
 libexception-class-perl	1.44-1
-libexpat1:amd64	2.2.6-2+deb10u6
-libexpat1-dev:amd64	2.2.6-2+deb10u6
+libexpat1:amd64	2.2.6-2+deb10u7
+libexpat1-dev:amd64	2.2.6-2+deb10u7
 libext2fs2:amd64	1.44.5-1+deb10u3
 libfakeroot:amd64	1.23-1
 libfdisk1:amd64	2.33.1-0.1
@@ -203,7 +203,7 @@ libgcc-8-dev-arm64-cross	8.3.0-2cross1
 libgcc1:amd64	1:8.3.0-6
 libgcc1-arm64-cross	1:8.3.0-2cross1
 libgcrypt20:amd64	1.8.4-5+deb10u1
-libgd3:amd64	2.2.5-5.2
+libgd3:amd64	2.2.5-5.2+deb10u1
 libgdbm-compat4:amd64	1.18.1-4
 libgdbm6:amd64	1.18.1-4
 libgirepository-1.0-1:amd64	1.58.3-2
